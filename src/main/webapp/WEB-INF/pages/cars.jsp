@@ -6,15 +6,18 @@
 <t:pageTemplate pageTitle="Cars">
     <h1>Cars</h1>
     <form method="POST" action="${pageContext.request.contextPath}/Cars">
+        <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
         <a href="${pageContext.request.contextPath}/AddCar" class="btn btn-primary btn-lg">Add Car</a>
         <button class="btn btn-danger" type="submit">Delete Cars</button>
+        </c:if>
         <div class="container text-center">
             <c:forEach var="car" items="${cars}">
                 <div class="row">
                     <div class="col">
-                            <input type="checkbox" name="car_ids" value="${car.id}"/>
+                        <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+                        <input type="checkbox" name="car_ids" value="${car.id}"/>
+                        </c:if>
                     </div>
-
                     <div class="col">
                             ${car.parkingSpot}
                     </div>
@@ -22,7 +25,10 @@
                             ${car.ownerName}
                     </div>
                     <div class="col">
-                        <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a></div>
+                        <c:if test="${pageContext.request.isUserInRole('WRITE_CARS')}">
+                            <a class="btn btn-secondary" href="${pageContext.request.contextPath}/EditCar?id=${car.id}">Edit Car</a>
+                        </c:if>
+                    </div>
                 </div>
             </c:forEach>
         </div>
